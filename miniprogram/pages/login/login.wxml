@@ -1,0 +1,7 @@
+<view class="card">
+  <view style="font-size:36rpx;font-weight:600;margin-bottom:12rpx;">登录</view>
+  <view style="color:#888;margin-bottom:24rpx;">首次需绑定手机号；开发环境可直接用 mock code。</view>
+  <input placeholder="微信 code（开发填任意）" value="{{code}}" bindinput="onCode" style="background:#f7f7f7;padding:20rpx;margin-bottom:16rpx;border-radius:8rpx;" />
+  <input wx:if="{{needPhone}}" type="number" maxlength="11" placeholder="手机号" value="{{phone}}" bindinput="onPhone" style="background:#f7f7f7;padding:20rpx;margin-bottom:16rpx;border-radius:8rpx;" />
+  <view class="btn-primary" bindtap="doLogin">{{needPhone ? '绑定并登录' : '登录'}}</view>
+</view>

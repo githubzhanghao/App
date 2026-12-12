@@ -1,0 +1,14 @@
+<view class="card" style="display:flex;gap:16rpx;">
+  <input placeholder="手机号搜索" value="{{phone}}" bindinput="onPhone" style="flex:1;background:#f7f7f7;padding:16rpx;border-radius:8rpx;" />
+  <view class="btn-primary" style="padding:16rpx 28rpx;" bindtap="search">搜索</view>
+</view>
+<view class="card" wx:if="{{isBoss}}" bindtap="goAdmins" style="color:#07c160;">添加管理员 ›</view>
+<view class="card" wx:for="{{users}}" wx:key="id">
+  <view style="display:flex;justify-content:space-between;align-items:center;">
+    <view>
+      <view style="font-weight:600;">{{item.nickname || '用户'}}</view>
+      <view style="color:#888;margin-top:8rpx;">{{item.phoneMasked}}</view>
+    </view>
+    <view class="btn-primary" style="padding:12rpx 24rpx;" data-phone="{{item.phone}}" bindtap="recharge">充值</view>
+  </view>
+</view>

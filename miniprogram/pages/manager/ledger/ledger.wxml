@@ -1,0 +1,17 @@
+<view class="card" wx:for="{{entries}}" wx:key="id">
+  <view style="display:flex;justify-content:space-between;">
+    <view>
+      <view style="font-weight:600;">{{item.typeLabel}} · {{item.phoneMasked}}</view>
+      <view style="color:#888;margin-top:8rpx;">{{item.package_name}} {{item.visit_delta > 0 ? '+' : ''}}{{item.visit_delta}}次</view>
+    </view>
+    <view
+      wx:if="{{!item.revoked}}"
+      style="color:#cf1322;"
+      data-id="{{item.id}}"
+      data-revoked="{{item.revoked}}"
+      bindtap="revoke"
+    >撤销</view>
+    <view wx:else style="color:#bbb;">已撤销</view>
+  </view>
+</view>
+<view class="card" wx:if="{{!entries.length}}">今日暂无流水</view>

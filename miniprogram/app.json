@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/customer/take/take",
+    "pages/customer/queue/queue",
+    "pages/customer/member/member",
+    "pages/customer/checkout/checkout",
+    "pages/manager/queue/queue",
+    "pages/manager/ledger/ledger",
+    "pages/manager/recharge/recharge",
+    "pages/manager/users/users",
+    "pages/manager/code/code",
+    "pages/manager/packages/packages",
+    "pages/manager/admins/admins"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "理发店",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

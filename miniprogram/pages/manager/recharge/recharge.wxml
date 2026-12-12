@@ -1,0 +1,15 @@
+<view class="card">
+  <input type="number" maxlength="11" placeholder="顾客手机号" value="{{phone}}" bindinput="onPhone" style="background:#f7f7f7;padding:20rpx;border-radius:8rpx;" />
+</view>
+<view class="card">
+  <view style="font-weight:600;margin-bottom:16rpx;">选择套餐</view>
+  <view
+    wx:for="{{packages}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="pick"
+    style="padding:20rpx;border:2rpx solid {{storePackageId===item.id?'#07c160':'#eee'}};border-radius:12rpx;margin-bottom:12rpx;"
+  >{{item.name}}</view>
+  <view style="color:#07c160;margin-top:8rpx;" bindtap="goPackages">管理本店套餐</view>
+</view>
+<view class="btn-primary" style="margin:24rpx;" bindtap="submit">确认充值记账</view>

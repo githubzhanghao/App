@@ -1,0 +1,55 @@
+<view class="header">
+  <text class="title">排队</text>
+  <view class="header-links">
+    <text bindtap="goLedger">流水</text>
+    <text bindtap="goRecharge">充值</text>
+  </view>
+</view>
+
+<view class="body {{skip.length && !skipCollapsed ? 'with-skip' : ''}}">
+  <scroll-view scroll-y class="main" scroll-into-view="{{scrollInto}}">
+    <block wx:for="{{main}}" wx:key="id">
+      <view id="row-{{item.id}}" class="row {{item.status==='serving'?'serving':''}} {{item.status==='completed'?'done':''}} {{item.zeroVisits?'zero':''}}">
+        <view class="left">
+          <view class="no">
+            {{item.ticket_no}}
+            <text wx:if="{{item.status==='serving'}}" class="tag-serving">服务中</text>
+          </view>
+          <view class="svc">
+            {{item.serviceLabel}}
+            <text wx:if="{{item.zeroVisits}}" class="warn-zero"> 次数为0</text>
+          </view>
+        </view>
+        <view class="actions" wx:if="{{item.status!=='completed'}}">
+          <block wx:if="{{item.status==='serving'}}">
+            <view class="btn green" data-id="{{item.id}}" bindtap="complete">完成</view>
+          </block>
+          <block wx:else>
+            <view class="btn ghost" data-id="{{item.id}}" bindtap="skip">过号</view>
+            <view class="btn green" data-id="{{item.id}}" bindtap="start">开始</view>
+          </block>
+        </view>
+        <view wx:else class="done-label">已完成</view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="skip-col" wx:if="{{skip.length && !skipCollapsed}}">
+    <view class="skip-head" bindtap="toggleSkip">过号 {{skip.length}} ›</view>
+    <block wx:for="{{skip}}" wx:key="id">
+      <view class="skip-card" data-id="{{item.id}}" bindtap="serveFromSkip">
+        <view>{{item.ticket_no}}</view>
+        <view style="font-size:22rpx;color:#888;">{{item.serviceLabel}}</view>
+        <text class="tag-skip">过号</text>
+      </view>
+    </block>
+  </view>
+  <view class="skip-fab" wx:if="{{skip.length && skipCollapsed}}" bindtap="toggleSkip">过号 {{skip.length}}</view>
+</view>
+
+<view class="tabbar">
+  <view class="tab on">排队</view>
+  <view class="tab" bindtap="goLedger">流水</view>
+  <view class="tab" bindtap="goUsers">会员</view>
+  <view class="tab" bindtap="goCode">码</view>
+</view>

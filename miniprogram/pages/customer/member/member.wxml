@@ -1,0 +1,14 @@
+<view class="card">
+  <view wx:if="{{successMsg}}" style="color:#07c160;font-size:36rpx;font-weight:600;margin-bottom:16rpx;">{{successMsg}}</view>
+  <view style="color:#888;">剩余次数</view>
+  <view style="font-size:64rpx;font-weight:700;margin-top:8rpx;">{{remaining}}</view>
+</view>
+<view class="card">
+  <view style="font-weight:600;margin-bottom:16rpx;">流水</view>
+  <block wx:for="{{ledger}}" wx:key="id">
+    <view style="display:flex;justify-content:space-between;padding:16rpx 0;border-bottom:1px solid #f0f0f0;">
+      <text>{{item.entry_type}} {{item.package_name}}</text>
+      <text>{{item.visit_delta > 0 ? '+' : ''}}{{item.visit_delta}}</text>
+    </view>
+  </block>
+</view>

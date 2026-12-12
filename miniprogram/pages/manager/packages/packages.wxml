@@ -1,0 +1,16 @@
+<view class="card" wx:for="{{packages}}" wx:key="id">
+  <view style="display:flex;justify-content:space-between;">
+    <view>
+      <view style="font-weight:600;">{{item.name}}</view>
+      <view style="color:#888;margin-top:8rpx;">{{item.enabled ? '已启用' : '未启用'}}</view>
+    </view>
+    <view style="color:#07c160;" data-id="{{item.id}}" data-enabled="{{item.enabled}}" bindtap="toggle">
+      {{item.enabled ? '停用' : '启用'}}
+    </view>
+  </view>
+</view>
+<view class="card">
+  <view style="font-weight:600;margin-bottom:16rpx;">新增本店套餐</view>
+  <input placeholder="名称" bindinput="onName" style="background:#f7f7f7;padding:16rpx;border-radius:8rpx;margin-bottom:12rpx;" />
+  <view class="btn-primary" bindtap="add">添加</view>
+</view>
