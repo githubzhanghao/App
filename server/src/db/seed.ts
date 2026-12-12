@@ -77,11 +77,12 @@ if (!demo) {
     ts,
   );
 
+  // openid left NULL so first real/mock login with this phone can bind WeChat
   const bossUserId = snowflakeId();
   db.prepare(
     `INSERT INTO users (id, openid, phone, nickname, avatar_url, created_at, updated_at)
-     VALUES (?, ?, ?, ?, '', ?, ?)`,
-  ).run(bossUserId, "mock_boss_openid", "13800138000", "张老板", ts, ts);
+     VALUES (?, NULL, ?, ?, '', ?, ?)`,
+  ).run(bossUserId, "13800138000", "张老板", ts, ts);
 
   db.prepare(
     `INSERT INTO store_staff (id, tenant_id, user_id, role, created_at, updated_at)

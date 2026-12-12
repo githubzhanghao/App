@@ -30,8 +30,9 @@ Demo store: **示例理发店**，老板手机 `13800138000`。启动后可在 A
 1. 用微信开发者工具打开 `miniprogram/`
 2. 详情 → 本地设置 → 勾选「不校验合法域名」
 3. 按需改 `miniprogram/utils/config.js` 的 `API_BASE`
-4. 登录页填任意 code（`WECHAT_MOCK=true`）；首次需手机号
-5. 扫门店：把 `tenantId` 写入本地（或登录后选店长入口会自动带 demo 店）
+4. 登录页调用 `wx.login` → 服务端 `jscode2session`；**首次**须录入手机号，之后 openid 命中且已有手机号则自动登录
+5. 本地未配置 `WECHAT_APP_ID` / `WECHAT_APP_SECRET` 时自动走 mock（openid=`mock_<code>`）；生产由 Cursor App Secrets 注入
+6. 扫门店：把 `tenantId` 写入本地（或登录后选店长入口会自动带 demo 店）
 
 开发快捷：登录后在顾客取号前，可在调试器执行：
 
@@ -47,13 +48,13 @@ wx.setStorageSync('tenant_id', getApp().globalData.tenantId);
 | `PORT` | API port (default `3000`) |
 | `JWT_SECRET` | JWT signing secret |
 | `DATABASE_PATH` | SQLite file path |
-| `WECHAT_APPID` / `WECHAT_SECRET` | 小程序凭证（可占位） |
-| `WECHAT_MOCK` | `true` 时用 `mock_<code>` 模拟 openid |
+| `WECHAT_APP_ID` / `WECHAT_APP_SECRET` | 小程序凭证（App Secrets；勿提交仓库） |
+| `WECHAT_MOCK` | `true` 强制 mock；未设且无凭证时默认 mock |
 | `SEED_SAAS_USER` / `SEED_SAAS_PASSWORD` | 种子 SaaS 账号 |
 
 ## MVP coverage
 
-- **A** 微信登录（mock）+ 手机号首次绑定 + 角色分流 + 门店上下文  
+- **A** 微信登录（真实 code2session + mock 回退）+ 手机号首次绑定 + 角色分流 + 门店上下文  
 - **B** 取号 / 我的排队 / 会员 / 自助扣次  
 - **C** 排队主时间线 + 过号列 / 完成 / 充值 / 套餐 / 扣次码 / 今日流水撤销 / 加管理员 / 用户列表  
 - **D** 租户档案（地址、入住费、年费、到期）/ 启停 / 设老板 / SaaS 登录 / 服务与套餐模板 / 租户数据查询  
