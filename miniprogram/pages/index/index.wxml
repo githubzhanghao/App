@@ -1,5 +1,1 @@
-<view class="card" wx:if="{{ready}}">
-  <view style="font-size:36rpx;font-weight:600;margin-bottom:24rpx;">选择入口</view>
-  <view class="btn-primary" bindtap="goCustomer" style="margin-bottom:24rpx;">顾客</view>
-  <view class="btn-primary" wx:if="{{isStaff}}" bindtap="goManager" style="background:#1677ff;">店长 / 管理</view>
-</view>
+<view class="boot"></view>

@@ -1,4 +1,5 @@
 const app = getApp();
+const { routeAfterAuth } = require("../../utils/route");
 
 function wxLoginCode() {
   return new Promise((resolve, reject) => {
@@ -17,15 +18,7 @@ Page({
     needPhone: false,
     phone: "",
     bindTicket: "",
-    mockHint: false,
     loading: false,
-  },
-  onShow() {
-    // Probe API mode (mock vs real); ignore failures.
-    app
-      .api("/mp/auth/mode")
-      .then((r) => this.setData({ mockHint: !!r.mock }))
-      .catch(() => {});
   },
   onPhone(e) {
     this.setData({ phone: e.detail.value });
@@ -43,7 +36,6 @@ Page({
     try {
       let payload = {};
       if (this.data.needPhone && this.data.bindTicket) {
-        // Prefer bindTicket so we do not burn another one-time js_code.
         payload = { bindTicket: this.data.bindTicket, phone: this.data.phone };
       } else {
         const code = await wxLoginCode();
@@ -56,13 +48,12 @@ Page({
         this.setData({
           needPhone: true,
           bindTicket: res.bindTicket || "",
-          mockHint: !!res.mock,
         });
         wx.showToast({ title: "请绑定手机号", icon: "none" });
         return;
       }
       app.setSession(res);
-      wx.redirectTo({ url: "/pages/index/index" });
+      routeAfterAuth(app);
     } catch (e) {
       wx.showToast({ title: (e && e.error) || "登录失败", icon: "none" });
     } finally {

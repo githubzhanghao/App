@@ -31,8 +31,9 @@ Demo store: **示例理发店**，老板手机 `13800138000`。启动后可在 A
 2. 详情 → 本地设置 → 勾选「不校验合法域名」
 3. 按需改 `miniprogram/utils/config.js` 的 `API_BASE`
 4. 登录页调用 `wx.login` → 服务端 `jscode2session`；**首次**须录入手机号，之后 openid 命中且已有手机号则自动登录
-5. 本地未配置 `WECHAT_APP_ID` / `WECHAT_APP_SECRET` 时自动走 mock（openid=`mock_<code>`）；生产由 Cursor App Secrets 注入
-6. 扫门店：把 `tenantId` 写入本地（或登录后选店长入口会自动带 demo 店）
+5. 登录后按角色直达：老板/管理员 → 排队首页；顾客 → **理发 / 烫染** 取号（无入口选择页；小程序界面不展示开发/mock 文案）
+6. 本地未配置微信凭证时服务端可走开发回退；生产由 Cursor App Secrets 注入 `WECHAT_APP_ID` / `WECHAT_APP_SECRET`
+7. 扫门店：把 `tenantId` 写入本地（店长登录后会自动带本店）
 
 开发快捷：登录后在顾客取号前，可在调试器执行：
 

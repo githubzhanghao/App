@@ -1,10 +1,7 @@
 <view class="card">
   <view style="font-size:36rpx;font-weight:600;margin-bottom:12rpx;">登录</view>
   <view style="color:#888;margin-bottom:24rpx;">
-    使用微信登录。首次须绑定手机号；已绑定则自动登录。
-  </view>
-  <view wx:if="{{mockHint}}" style="color:#fa8c16;margin-bottom:16rpx;font-size:24rpx;">
-    当前为开发 mock 模式（未配置 WECHAT_APP_ID / WECHAT_APP_SECRET）
+    首次须绑定手机号；已绑定则自动登录。
   </view>
   <input
     wx:if="{{needPhone}}"
