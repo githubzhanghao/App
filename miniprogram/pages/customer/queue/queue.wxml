@@ -1,0 +1,10 @@
+<view class="card" wx:if="{{ticket}}">
+  <view style="font-size:56rpx;font-weight:700;">{{ticket.ticket_no}}</view>
+  <view style="margin-top:16rpx;color:#666;">{{ticket.statusLabel}} · {{ticket.serviceLabel}}</view>
+  <view style="margin-top:24rpx;font-size:32rpx;">前方 {{ahead}} 人</view>
+  <view wx:if="{{ticket.list_side==='skip'}}" style="margin-top:16rpx;color:#fa8c16;">当前在过号列</view>
+</view>
+<view class="card" wx:else>
+  <view>暂无排队</view>
+</view>
+<view class="member-entry" bindtap="goMember">我的会员卡</view>

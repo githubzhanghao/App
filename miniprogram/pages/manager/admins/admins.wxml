@@ -1,0 +1,5 @@
+<view class="card">
+  <view style="margin-bottom:16rpx;color:#888;">仅老板可用手机号添加本店管理员</view>
+  <input type="number" maxlength="11" placeholder="管理员手机号" value="{{phone}}" bindinput="onPhone" style="background:#f7f7f7;padding:20rpx;border-radius:8rpx;margin-bottom:24rpx;" />
+  <view class="btn-primary" bindtap="submit">添加管理员</view>
+</view>

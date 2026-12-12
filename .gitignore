@@ -1,1 +1,17 @@
 node_modules/
+dist/
+build/
+.env
+.env.local
+*.db
+*.db-journal
+.DS_Store
+.idea/
+.vscode/
+coverage/
+*.log
+admin/dist/
+admin/tsconfig.tsbuildinfo
+server/dist/
+server/data/
+miniprogram/project.private.config.json

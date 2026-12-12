@@ -1,0 +1,12 @@
+<view class="page">
+  <view
+    class="tile"
+    data-type="haircut"
+    bindtap="join"
+  >理发</view>
+  <view
+    class="tile"
+    data-type="perm_dye"
+    bindtap="join"
+  >烫染</view>
+</view>
