@@ -47,8 +47,14 @@ if (!pkg) {
   defaultPkgId = (pkg as { id: string }).id;
 }
 
-const demo = db.prepare("SELECT id FROM tenants WHERE store_name = ?").get("示例理发店");
-if (!demo) {
+const tenantCount = (
+  db.prepare("SELECT COUNT(*) AS c FROM tenants WHERE deleted_at IS NULL").get() as { c: number }
+).c;
+let demo = db.prepare("SELECT id, checkout_code FROM tenants WHERE store_name = ?").get("示例理发店") as
+  | { id: string; checkout_code: string }
+  | undefined;
+
+if (!demo && tenantCount === 0) {
   const tenantId = snowflakeId();
   const checkoutCode = `CHK-${tenantId.slice(-8)}`;
   const opened = ts;
@@ -77,7 +83,6 @@ if (!demo) {
     ts,
   );
 
-  // openid left NULL so first real/mock login with this phone can bind WeChat
   const bossUserId = snowflakeId();
   db.prepare(
     `INSERT INTO users (id, openid, phone, nickname, avatar_url, created_at, updated_at)
@@ -108,9 +113,20 @@ if (!demo) {
     ts,
   );
 
+  demo = { id: tenantId, checkout_code: checkoutCode };
   console.log(`Seeded demo tenant ${tenantId}, checkout_code=${checkoutCode}, boss phone=13800138000`);
+} else if (demo) {
+  console.log(`Demo tenant already exists id=${demo.id}`);
 } else {
-  console.log("Demo tenant already exists");
+  console.log(`Tenants present: ${tenantCount} (no 示例理发店)`);
+  demo = db.prepare("SELECT id, checkout_code FROM tenants WHERE deleted_at IS NULL ORDER BY created_at LIMIT 1").get() as
+    | { id: string; checkout_code: string }
+    | undefined;
+}
+
+if (demo) {
+  console.log(`Store QR (DevTools): pages/customer/take/take?tenantId=${demo.id}`);
+  console.log(`Deduct QR (DevTools): pages/customer/checkout/checkout?checkoutCode=${demo.checkout_code}`);
 }
 
 console.log("Seed done.");

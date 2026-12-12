@@ -1,21 +1,34 @@
 const app = getApp();
+const { bindStore, decode } = require("../../../utils/entry");
 
 Page({
   data: { tenantId: "", taking: false },
+  onLoad(query) {
+    const fromQr = decode((query && (query.tenantId || query.storeId)) || "");
+    if (fromQr) bindStore(app, fromQr);
+    this.syncTenant();
+  },
   onShow() {
-    this.setData({ tenantId: app.globalData.tenantId || wx.getStorageSync("tenant_id") });
+    this.syncTenant();
+  },
+  syncTenant() {
+    const tenantId = app.globalData.tenantId || wx.getStorageSync("tenant_id") || "";
+    this.setData({ tenantId });
   },
   async join(e) {
     if (this.data.taking) return;
+    this.syncTenant();
     const serviceType = e.currentTarget.dataset.type;
-    if (!this.data.tenantId) {
-      wx.showToast({ title: "请先扫门店码", icon: "none" });
+    const tenantId = this.data.tenantId;
+    if (!tenantId) {
+      // Should not happen after store QR; avoid asking to scan again.
+      wx.showToast({ title: "门店未绑定", icon: "none" });
       return;
     }
     this.setData({ taking: true });
     try {
       const res = await app.api("/mp/queue/take", "POST", {
-        tenantId: this.data.tenantId,
+        tenantId,
         serviceType,
       });
       if (res.warnInsufficientVisits) {

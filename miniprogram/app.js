@@ -1,28 +1,5 @@
 const { API_BASE } = require("./utils/config");
-
-function pickCheckoutCode(options) {
-  const q = (options && options.query) || {};
-  if (q.checkoutCode) return decodeURIComponent(q.checkoutCode);
-  if (q.code) return decodeURIComponent(q.code);
-  if (options && options.scene) {
-    // numeric scene from QR; path-based QR uses query instead
-    return "";
-  }
-  if (q.scene) {
-    const raw = decodeURIComponent(q.scene);
-    if (raw.indexOf("=") >= 0) {
-      const parts = raw.split("&");
-      for (let i = 0; i < parts.length; i++) {
-        const kv = parts[i].split("=");
-        if ((kv[0] === "checkoutCode" || kv[0] === "code" || kv[0] === "c") && kv[1]) {
-          return kv[1];
-        }
-      }
-    }
-    if (raw.indexOf("CHK-") === 0 || raw.length > 0) return raw;
-  }
-  return "";
-}
+const { pickLaunchEntry, bindStore } = require("./utils/entry");
 
 App({
   globalData: {
@@ -35,26 +12,41 @@ App({
   },
   onLaunch(options) {
     const token = wx.getStorageSync("mp_token");
-    const tenantId = wx.getStorageSync("tenant_id");
+    const savedTenant = wx.getStorageSync("tenant_id");
     if (token) this.globalData.token = token;
-    if (tenantId) this.globalData.tenantId = tenantId;
-    if (options?.query?.tenantId) {
-      this.globalData.tenantId = options.query.tenantId;
-      wx.setStorageSync("tenant_id", options.query.tenantId);
+    if (savedTenant) this.globalData.tenantId = savedTenant;
+
+    const entry = pickLaunchEntry(options || {});
+
+    // Store QR: bind tenant immediately so 理发/烫染 never asks to scan again.
+    if (entry.storeId) {
+      bindStore(this, entry.storeId);
     }
 
-    const checkoutCode = pickCheckoutCode(options || {});
-    if (checkoutCode) {
-      this.globalData.pendingCheckoutCode = checkoutCode;
-      wx.setStorageSync("pending_checkout_code", checkoutCode);
-      // Path-based QR should land on checkout; if launched elsewhere, reLaunch.
-      const path = (options && options.path) || "";
-      if (path.indexOf("pages/customer/checkout/checkout") < 0) {
+    // Deduct QR only (explicit checkoutCode / checkout path) — not store entry.
+    if (entry.checkoutCode) {
+      this.globalData.pendingCheckoutCode = entry.checkoutCode;
+      wx.setStorageSync("pending_checkout_code", entry.checkoutCode);
+      if (entry.path.indexOf("pages/customer/checkout/checkout") < 0) {
         setTimeout(() => {
           wx.reLaunch({
-            url: `/pages/customer/checkout/checkout?checkoutCode=${encodeURIComponent(checkoutCode)}`,
+            url: `/pages/customer/checkout/checkout?checkoutCode=${encodeURIComponent(entry.checkoutCode)}`,
           });
         }, 0);
+      }
+      return;
+    }
+
+    // Store QR landed on a non-take path → send customers toward take after bind.
+    if (entry.storeId) {
+      const path = entry.path || "";
+      if (
+        path &&
+        path.indexOf("pages/customer/take/take") < 0 &&
+        path.indexOf("pages/customer/checkout/checkout") < 0 &&
+        path.indexOf("pages/manager/") < 0
+      ) {
+        // index/login will route; keep bound tenant in storage
       }
     }
   },
@@ -63,7 +55,8 @@ App({
     this.globalData.user = payload.user;
     this.globalData.staff = payload.staff || [];
     wx.setStorageSync("mp_token", payload.token);
-    if (payload.staff?.length && !this.globalData.tenantId) {
+    // Never overwrite a store bound from QR with staff default when customer scanned first.
+    if (payload.staff?.length && !this.globalData.tenantId && !wx.getStorageSync("tenant_id")) {
       this.globalData.tenantId = payload.staff[0].tenantId;
       wx.setStorageSync("tenant_id", payload.staff[0].tenantId);
     }

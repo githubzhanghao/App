@@ -1,4 +1,4 @@
-/** Post-auth routing: pending deduct QR → checkout; staff → boss home; else take-number. */
+/** Post-auth routing: pending deduct → checkout; staff → boss home; customer → take (store already bound). */
 
 function isStaff(app) {
   return Array.isArray(app.globalData.staff) && app.globalData.staff.length > 0;
@@ -26,7 +26,14 @@ function homeUrl(app) {
     return `/pages/customer/checkout/checkout?checkoutCode=${encodeURIComponent(code)}`;
   }
   ensureStaffTenant(app);
-  return isStaff(app) ? "/pages/manager/queue/queue" : "/pages/customer/take/take";
+  if (isStaff(app)) return "/pages/manager/queue/queue";
+
+  // Pass tenantId on URL so take page always has store context after store QR.
+  const tenantId = app.globalData.tenantId || wx.getStorageSync("tenant_id") || "";
+  if (tenantId) {
+    return `/pages/customer/take/take?tenantId=${encodeURIComponent(tenantId)}`;
+  }
+  return "/pages/customer/take/take";
 }
 
 function routeAfterAuth(app) {

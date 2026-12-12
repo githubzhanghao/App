@@ -1,8 +1,13 @@
 const app = getApp();
 const { routeAfterAuth } = require("../../utils/route");
+const { bindStore, decode } = require("../../utils/entry");
 
-/** Silent entry: auth then role route. No chooser UI. */
+/** Silent entry: bind store from QR if present, auth, then role route. */
 Page({
+  onLoad(query) {
+    const storeId = decode((query && (query.tenantId || query.storeId)) || "");
+    if (storeId) bindStore(app, storeId);
+  },
   onShow() {
     if (!app.globalData.token) {
       wx.redirectTo({ url: "/pages/login/login" });

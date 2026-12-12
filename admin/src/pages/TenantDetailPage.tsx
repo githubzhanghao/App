@@ -11,6 +11,7 @@ import {
   Table,
   Tabs,
   Tag,
+  Typography,
   message,
 } from "antd";
 import api from "../services/api";
@@ -94,6 +95,16 @@ export default function TenantDetailPage() {
             {tenant.expires_at ? dayjs(String(tenant.expires_at)).format("YYYY-MM-DD") : "-"}
           </Descriptions.Item>
           <Descriptions.Item label="扣次码">{String(tenant.checkout_code)}</Descriptions.Item>
+          <Descriptions.Item label="门店码路径" span={2}>
+            <Typography.Text copyable code>
+              {`pages/customer/take/take?tenantId=${tenant.id}`}
+            </Typography.Text>
+          </Descriptions.Item>
+          <Descriptions.Item label="扣次码路径" span={2}>
+            <Typography.Text copyable code>
+              {`pages/customer/checkout/checkout?checkoutCode=${tenant.checkout_code}`}
+            </Typography.Text>
+          </Descriptions.Item>
         </Descriptions>
       </Card>
 

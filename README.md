@@ -33,14 +33,17 @@ Demo store: **示例理发店**，老板手机 `13800138000`。启动后可在 A
 4. 登录页调用 `wx.login` → 服务端 `jscode2session`；**首次**须录入手机号，之后 openid 命中且已有手机号则自动登录
 5. 登录后按角色直达：老板/管理员 → 排队首页；顾客 → **理发 / 烫染**（点选即取号，进排队页）；扣次仅通过门店扣次码进入 `pages/customer/checkout/checkout`（先确认再扣）
 6. 本地未配置微信凭证时服务端可走开发回退；生产由 Cursor App Secrets 注入 `WECHAT_APP_ID` / `WECHAT_APP_SECRET`
-7. 扫门店：把 `tenantId` 写入本地（店长登录后会自动带本店）
+7. **门店码（进店取号）** 与 **扣次码** 分开：
+   - 门店码 → `pages/customer/take/take?tenantId=<storeId>`（扫后绑定门店，直接选理发/烫染，不会再提示扫店）
+   - 扣次码 → `pages/customer/checkout/checkout?checkoutCode=<CHK-…>`
 
-开发快捷：登录后在顾客取号前，可在调试器执行：
+### 微信开发者工具模拟门店码
 
-```js
-getApp().globalData.tenantId = '<tenant id from seed / admin>';
-wx.setStorageSync('tenant_id', getApp().globalData.tenantId);
-```
+1. 详情 → 本地设置 → 不校验合法域名  
+2. 编译模式 → 添加：
+   - 启动页面：`pages/customer/take/take`
+   - 启动参数：`tenantId=<从 seed 日志或 SaaS 门店详情复制的 id>`
+3. 编译后应落到理发/烫染；点选即入队，**不会**再出现「请先扫门店码」
 
 ## Env vars (`server/.env`)
 
