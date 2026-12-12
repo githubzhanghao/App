@@ -29,4 +29,10 @@ Page({
       wx.showToast({ title: "加载失败", icon: "none" });
     }
   },
+  goTake() {
+    wx.redirectTo({ url: "/pages/customer/take/take" });
+  },
+  goMember() {
+    wx.navigateTo({ url: "/pages/customer/member/member" });
+  },
 });

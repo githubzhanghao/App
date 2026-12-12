@@ -1,13 +1,8 @@
 const app = getApp();
 
 Page({
-  data: { remaining: 0, ledger: [], successMsg: "" },
+  data: { remaining: 0, ledger: [] },
   onShow() {
-    const msg = wx.getStorageSync("checkout_success_msg");
-    if (msg) {
-      this.setData({ successMsg: msg });
-      wx.removeStorageSync("checkout_success_msg");
-    }
     this.load();
   },
   async load() {

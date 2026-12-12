@@ -7,3 +7,7 @@
 <view class="card" wx:else>
   <view>暂无排队</view>
 </view>
+<view class="links">
+  <text bindtap="goTake">取号</text>
+  <text bindtap="goMember">我的会员</text>
+</view>

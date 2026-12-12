@@ -11,15 +11,14 @@
   font-weight: 600;
   margin-bottom: 24rpx;
 }
-.tile.on {
+.tile:active {
   border-color: #07c160;
   background: #f0faf4;
   color: #07c160;
 }
-.footer { margin-top: 48rpx; }
 .links {
   display: flex;
   justify-content: space-around;
-  margin-top: 40rpx;
+  margin-top: 48rpx;
   color: #07c160;
 }

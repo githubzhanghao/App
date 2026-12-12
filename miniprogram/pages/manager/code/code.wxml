@@ -1,5 +1,5 @@
 <view class="card" style="text-align:center;padding:48rpx 28rpx;">
-  <view style="color:#888;margin-bottom:16rpx;">顾客扫码扣次</view>
+  <view style="color:#888;margin-bottom:16rpx;">门店扣次码</view>
   <view style="font-size:48rpx;font-weight:700;letter-spacing:2rpx;margin:32rpx 0;">{{checkoutCode}}</view>
-  <view style="color:#999;font-size:24rpx;">可将此码做成门店二维码；开发环境也可手输</view>
+  <view style="color:#999;font-size:24rpx;">做成小程序码，路径 pages/customer/checkout/checkout?checkoutCode=本码</view>
 </view>

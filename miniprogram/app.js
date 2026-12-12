@@ -1,5 +1,29 @@
 const { API_BASE } = require("./utils/config");
 
+function pickCheckoutCode(options) {
+  const q = (options && options.query) || {};
+  if (q.checkoutCode) return decodeURIComponent(q.checkoutCode);
+  if (q.code) return decodeURIComponent(q.code);
+  if (options && options.scene) {
+    // numeric scene from QR; path-based QR uses query instead
+    return "";
+  }
+  if (q.scene) {
+    const raw = decodeURIComponent(q.scene);
+    if (raw.indexOf("=") >= 0) {
+      const parts = raw.split("&");
+      for (let i = 0; i < parts.length; i++) {
+        const kv = parts[i].split("=");
+        if ((kv[0] === "checkoutCode" || kv[0] === "code" || kv[0] === "c") && kv[1]) {
+          return kv[1];
+        }
+      }
+    }
+    if (raw.indexOf("CHK-") === 0 || raw.length > 0) return raw;
+  }
+  return "";
+}
+
 App({
   globalData: {
     token: "",
@@ -7,6 +31,7 @@ App({
     staff: [],
     tenantId: "",
     roleMode: "customer",
+    pendingCheckoutCode: "",
   },
   onLaunch(options) {
     const token = wx.getStorageSync("mp_token");
@@ -16,6 +41,21 @@ App({
     if (options?.query?.tenantId) {
       this.globalData.tenantId = options.query.tenantId;
       wx.setStorageSync("tenant_id", options.query.tenantId);
+    }
+
+    const checkoutCode = pickCheckoutCode(options || {});
+    if (checkoutCode) {
+      this.globalData.pendingCheckoutCode = checkoutCode;
+      wx.setStorageSync("pending_checkout_code", checkoutCode);
+      // Path-based QR should land on checkout; if launched elsewhere, reLaunch.
+      const path = (options && options.path) || "";
+      if (path.indexOf("pages/customer/checkout/checkout") < 0) {
+        setTimeout(() => {
+          wx.reLaunch({
+            url: `/pages/customer/checkout/checkout?checkoutCode=${encodeURIComponent(checkoutCode)}`,
+          });
+        }, 0);
+      }
     }
   },
   setSession(payload) {

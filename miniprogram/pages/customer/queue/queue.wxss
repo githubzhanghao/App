@@ -1,0 +1,6 @@
+.links {
+  display: flex;
+  justify-content: space-around;
+  margin: 32rpx 24rpx;
+  color: #07c160;
+}

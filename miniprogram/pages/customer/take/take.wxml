@@ -1,18 +1,16 @@
 <view class="page">
   <view
-    class="tile {{serviceType==='haircut'?'on':''}}"
+    class="tile"
     data-type="haircut"
-    bindtap="select"
+    bindtap="join"
   >理发</view>
   <view
-    class="tile {{serviceType==='perm_dye'?'on':''}}"
+    class="tile"
     data-type="perm_dye"
-    bindtap="select"
+    bindtap="join"
   >烫染</view>
-  <view class="btn-primary footer" bindtap="confirm">确认取号</view>
   <view class="links">
     <text bindtap="goQueue">我的排队</text>
     <text bindtap="goMember">我的会员</text>
-    <text bindtap="goCheckout">扫码扣次</text>
   </view>
 </view>

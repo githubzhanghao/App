@@ -29,6 +29,31 @@ mpMembershipRouter.get("/me", (req, res, next) => {
   }
 });
 
+/** Preview deduct: load membership for a shop checkout QR without charging. */
+mpMembershipRouter.get("/checkout-preview", (req, res, next) => {
+  try {
+    const userId = (req.auth as { userId: string }).userId;
+    const checkoutCode = String(req.query.checkoutCode || "").trim();
+    if (!checkoutCode) throw new AppError(400, "checkoutCode_required");
+    const tenant = db
+      .prepare("SELECT * FROM tenants WHERE checkout_code = ? AND deleted_at IS NULL")
+      .get(checkoutCode) as { id: string; status: string } | undefined;
+    if (!tenant) throw new AppError(404, "invalid_checkout_code");
+    if (tenant.status !== "active") throw new AppError(403, "tenant_disabled");
+
+    const membership = getOrCreateMembership(tenant.id, userId);
+    const remaining = Number(membership.remaining_visits);
+    res.json({
+      tenantId: tenant.id,
+      remainingVisits: remaining,
+      canDeduct: remaining >= 1,
+      reason: remaining >= 1 ? null : "insufficient_visits",
+    });
+  } catch (e) {
+    next(e);
+  }
+});
+
 mpMembershipRouter.post("/checkout", (req, res, next) => {
   try {
     const userId = (req.auth as { userId: string }).userId;

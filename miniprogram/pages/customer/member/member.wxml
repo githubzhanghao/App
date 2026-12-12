@@ -1,5 +1,4 @@
 <view class="card">
-  <view wx:if="{{successMsg}}" style="color:#07c160;font-size:36rpx;font-weight:600;margin-bottom:16rpx;">{{successMsg}}</view>
   <view style="color:#888;">剩余次数</view>
   <view style="font-size:64rpx;font-weight:700;margin-top:8rpx;">{{remaining}}</view>
 </view>

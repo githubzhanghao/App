@@ -1,5 +1,28 @@
-<view class="card">
-  <input placeholder="扣次码" value="{{code}}" bindinput="onCode" style="background:#f7f7f7;padding:20rpx;border-radius:8rpx;margin-bottom:24rpx;" />
-  <view class="btn-primary" bindtap="scan" style="margin-bottom:16rpx;background:#1677ff;">扫一扫</view>
-  <view class="btn-primary" bindtap="submit">确认扣次</view>
+<view class="card" wx:if="{{status==='loading'}}">
+  <view style="color:#888;">加载中…</view>
+</view>
+
+<view class="card" wx:elif="{{status==='confirm'}}">
+  <view style="color:#888;">剩余次数</view>
+  <view style="font-size:64rpx;font-weight:700;margin:16rpx 0 32rpx;">{{remaining}}</view>
+  <view class="btn-primary" bindtap="confirmDeduct">
+    {{submitting ? '请稍候…' : '确认扣1次'}}
+  </view>
+</view>
+
+<view class="card" wx:elif="{{status==='success'}}">
+  <view style="color:#07c160;font-size:40rpx;font-weight:700;margin-bottom:16rpx;">{{message}}</view>
+  <view style="color:#888;">剩余次数</view>
+  <view style="font-size:64rpx;font-weight:700;margin-top:8rpx;">{{remaining}}</view>
+  <view class="btn-primary" style="margin-top:40rpx;" bindtap="goMember">我的会员</view>
+</view>
+
+<view class="card" wx:elif="{{status==='insufficient'}}">
+  <view style="font-size:36rpx;font-weight:600;margin-bottom:12rpx;">次数不足</view>
+  <view style="color:#666;">{{message || '次数不足，请联系店长充值'}}</view>
+  <view style="color:#888;margin-top:24rpx;">剩余次数 {{remaining}}</view>
+</view>
+
+<view class="card" wx:else>
+  <view>{{message || '无法扣次'}}</view>
 </view>
