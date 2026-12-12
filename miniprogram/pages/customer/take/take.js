@@ -32,10 +32,4 @@ Page({
       this.setData({ taking: false });
     }
   },
-  goQueue() {
-    wx.navigateTo({ url: "/pages/customer/queue/queue" });
-  },
-  goMember() {
-    wx.navigateTo({ url: "/pages/customer/member/member" });
-  },
 });

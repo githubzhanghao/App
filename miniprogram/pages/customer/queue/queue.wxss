@@ -1,6 +1,7 @@
-.links {
-  display: flex;
-  justify-content: space-around;
+.member-entry {
   margin: 32rpx 24rpx;
+  text-align: center;
   color: #07c160;
+  font-size: 30rpx;
+  padding: 24rpx;
 }

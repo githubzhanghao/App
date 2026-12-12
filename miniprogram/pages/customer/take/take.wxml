@@ -9,8 +9,4 @@
     data-type="perm_dye"
     bindtap="join"
   >烫染</view>
-  <view class="links">
-    <text bindtap="goQueue">我的排队</text>
-    <text bindtap="goMember">我的会员</text>
-  </view>
 </view>

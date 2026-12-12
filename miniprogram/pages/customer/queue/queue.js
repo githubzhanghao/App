@@ -1,7 +1,7 @@
 const app = getApp();
 
 Page({
-  data: { ticket: null, ahead: 0, serviceLabel: "" },
+  data: { ticket: null, ahead: 0 },
   onShow() {
     this.load();
   },
@@ -28,9 +28,6 @@ Page({
     } catch (e) {
       wx.showToast({ title: "加载失败", icon: "none" });
     }
-  },
-  goTake() {
-    wx.redirectTo({ url: "/pages/customer/take/take" });
   },
   goMember() {
     wx.navigateTo({ url: "/pages/customer/member/member" });
